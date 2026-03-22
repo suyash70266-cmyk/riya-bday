@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Riya ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#1a1a1a,#2b0a1a,#000000);
+    min-height:100vh;
+    overflow:auto;
+    color:white;
+}
+
+/* START SCREEN */
+#startScreen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background: linear-gradient(135deg,#ff4d79,#1a1a1a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+#startScreen button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4d79;
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* MAIN CONTENT */
+.container{
+    display:none;
+    background: rgba(255, 105, 180, 0.08);
+    border:1px solid rgba(255,105,180,0.3);
+    backdrop-filter: blur(15px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,105,180,0.3);
+    margin:20px;
+}
+
+/* heading */
+h1{
+    color:#ff4d79;
+}
+
+/* image */
+img{
+    width:220px;
+    border-radius:20px;
+    margin:20px 0;
+}
+
+/* button */
+button{
+    padding:10px 18px;
+    margin:8px;
+    border:none;
+    border-radius:20px;
+    background: linear-gradient(45deg,#ff4d79,#ff99ac);
+    color:white;
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+    <h2>🎁 Tap to open your surprise 💖</h2>
+    <button onclick="openSurprise()">Open ❤️</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="mainContent">
+
+<h1>🎂 Happy 18 TH Birthday RIYA BBY ❤️</h1>
+
+<img src="Screenshot_20260321-120741.WhatsApp~2.png">
+
+<p>
+Wishing you a very very happy birthday bby 😘🫂💕<br><br>
+As you turn 18 now, so welcome to adulthood 💖<br>
+Best wishes to you for your new chapter of life 🌸<br><br>
+Happy 18th, beautiful! 💕<br><br>
+English mistake ignore karna 😂<br><br>
+Love you baccha 😘😘😘🫂<br>
+Khub sara pyaar ♥️
+</p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+<audio id="music">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+function openSurprise(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+
+    playMusic();
+
+    // hearts animation
+    setInterval(function(){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"%";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{heart.remove();},6000);
+    },500);
+}
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+</script>
+
+</body>
+</html>
